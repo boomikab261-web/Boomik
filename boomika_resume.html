@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Boomika R — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0c0c0f;
+      --surface: #13131a;
+      --card: #1a1a24;
+      --accent: #c8f542;
+      --accent2: #7b6cff;
+      --text: #f0ede8;
+      --muted: #7a7a8c;
+      --border: rgba(255,255,255,0.07);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 60px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(52px, 6vw, 88px);
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.4s forwards;
+    }
+
+    .hero-name span {
+      display: block;
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 28px;
+      line-height: 1.7;
+      max-width: 360px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.6s forwards;
+    }
+
+    .hero-contacts {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 48px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.8s forwards;
+    }
+
+    .hero-contacts a {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: color 0.2s;
+    }
+
+    .hero-contacts a:hover { color: var(--accent); }
+
+    .hero-contacts a::before {
+      content: '';
+      width: 20px;
+      height: 1px;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    .hero-right {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-blob {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(ellipse at 40% 60%, rgba(123,108,255,0.3) 0%, rgba(200,245,66,0.1) 50%, transparent 70%);
+      border-radius: 50%;
+      animation: blobPulse 6s ease-in-out infinite;
+    }
+
+    .hero-grid-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .hero-badge {
+      position: relative;
+      z-index: 2;
+      border: 1px solid var(--border);
+      background: rgba(26,26,36,0.8);
+      backdrop-filter: blur(20px);
+      padding: 40px;
+      border-radius: 2px;
+      width: 280px;
+      text-align: center;
+      opacity: 0;
+      animation: fadeUp 1s ease 1s forwards;
+    }
+
+    .hero-badge-year {
+      font-family: 'Playfair Display', serif;
+      font-size: 64px;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .hero-badge-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      margin-top: 8px;
+      text-transform: uppercase;
+    }
+
+    .hero-badge-desc {
+      font-size: 13px;
+      color: var(--text);
+      margin-top: 16px;
+      line-height: 1.6;
+    }
+
+    /* ── NAV LINE ── */
+    .nav-line {
+      position: absolute;
+      top: 40px;
+      left: 60px;
+      right: 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── SECTION COMMON ── */
+    section {
+      padding: 100px 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 60px;
+    }
+
+    /* ── OBJECTIVE ── */
+    .objective-block {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      padding: 40px 48px;
+      border-radius: 2px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .objective-block::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 200px;
+      color: rgba(200,245,66,0.04);
+      position: absolute;
+      top: -40px;
+      left: 20px;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .objective-text {
+      font-size: 17px;
+      line-height: 1.85;
+      color: var(--text);
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+    }
+
+    /* ── EDUCATION ── */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .edu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 36px;
+      border-radius: 2px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .edu-card:hover {
+      border-color: rgba(200,245,66,0.3);
+      transform: translateY(-4px);
+    }
+
+    .edu-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .edu-card:hover::after { opacity: 1; }
+
+    .edu-degree {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .edu-institution {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    .edu-year {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      background: rgba(200,245,66,0.08);
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 2px;
+    }
+
+    /* ── SKILLS ── */
+    .skills-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .skill-group {
+      margin-bottom: 36px;
+    }
+
+    .skill-group-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      padding: 8px 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      transition: all 0.25s;
+      cursor: default;
+    }
+
+    .skill-tag:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(200,245,66,0.05);
+    }
+
+    .lang-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 32px;
+      border-radius: 2px;
+    }
+
+    .lang-card-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .lang-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .lang-item:last-child { border-bottom: none; }
+
+    .lang-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* ── STRENGTHS ── */
+    .strengths-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    .strength-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 28px 20px;
+      border-radius: 2px;
+      text-align: center;
+      transition: all 0.3s;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .strength-item::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(123,108,255,0.08), rgba(200,245,66,0.08));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .strength-item:hover::before { opacity: 1; }
+    .strength-item:hover { border-color: rgba(123,108,255,0.4); transform: translateY(-4px); }
+
+    .strength-icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .strength-label {
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--text);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .footer-name span { color: var(--accent); }
+
+    .footer-right {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── DIVIDER ── */
+    .full-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes blobPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50%       { transform: scale(1.1) rotate(15deg); }
+    }
+
+    /* ── REVEAL ON SCROLL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 120px 32px 60px; }
+      section { padding: 60px 32px; }
+      .edu-grid { grid-template-columns: 1fr; }
+      .skills-layout { grid-template-columns: 1fr; }
+      .strengths-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      .nav-line { left: 32px; right: 32px; }
+      footer { flex-direction: column; gap: 12px; text-align: center; padding: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav-line">
+    <div class="nav-logo">B<span>.</span>R</div>
+    <div class="nav-links">
+      <a href="#objective">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#strengths">Strengths</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-left">
+      <p class="hero-tag">Computer Science Engineer</p>
+      <h1 class="hero-name">
+        Boomika
+        <span>R.</span>
+      </h1>
+      <p class="hero-subtitle">
+        Motivated by software development, web technologies, and artificial intelligence —
+        building skills one line of code at a time.
+      </p>
+      <div class="hero-contacts">
+        <a href="tel:+916385688405">+91 6385688405</a>
+        <a href="mailto:boomikab261@gmail.com">boomikab261@gmail.com</a>
+        <a href="#">Chennai, Tamil Nadu</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-grid-lines"></div>
+      <div class="hero-blob"></div>
+      <div class="hero-badge">
+        <div class="hero-badge-year">2nd</div>
+        <div class="hero-badge-label">Year Student</div>
+        <div class="hero-badge-desc">B.E. Computer Science<br/>2024 – 2028</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="full-divider"/>
+
+  <!-- OBJECTIVE -->
+  <section id="objective">
+    <p class="section-label reveal">Career Objective</p>
+    <h2 class="section-title reveal">What drives me</h2>
+    <div class="objective-block reveal">
+      <p class="objective-text">
+        Motivated Computer Science Engineering student with a strong interest in software development,
+        web technologies, and artificial intelligence. Eager to apply programming skills and
+        continuously learn new technologies while contributing to innovative projects.
+      </p>
+    </div>
+  </section>
+
+  <hr class="full-divider"/>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <p class="section-label reveal">Education</p>
+    <h2 class="section-title reveal">Academic Background</h2>
+    <div class="edu-grid reveal">
+      <div class="edu-card">
+        <div class="edu-degree">B.E. Computer Science &amp; Engineering</div>
+        <div class="edu-institution">St. Peter's Institute of Higher Education and Research<br/>Chennai, Tamil Nadu</div>
+        <span class="edu-year">2024 – 2028 · Currently 2nd Year</span>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">Higher Secondary Education</div>
+        <div class="edu-institution">Vatsalya Matriculation Higher Secondary School<br/>Kolathur</div>
+        <span class="edu-year">Completed</span>
+      </div>
+    </div>
+  </section>
+
+  <hr class="full-divider"/>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="section-label reveal">Technical Skills</p>
+    <h2 class="section-title reveal">Tools &amp; Technologies</h2>
+    <div class="skills-layout">
+      <div class="reveal">
+        <div class="skill-group">
+          <p class="skill-group-title">Programming Languages</p>
+          <div class="skill-tags">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">C</span>
+            <span class="skill-tag">C++</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <p class="skill-group-title">Web Technologies</p>
+          <div class="skill-tags">
+            <span class="skill-tag">HTML</span>
+            <span class="skill-tag">CSS</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <p class="skill-group-title">Tools &amp; Platforms</p>
+          <div class="skill-tags">
+            <span class="skill-tag">GitHub</span>
+            <span class="skill-tag">Google Colab</span>
+          </div>
+        </div>
+      </div>
+      <div class="lang-card reveal">
+        <p class="lang-card-title">Languages</p>
+        <div class="lang-item"><span class="lang-dot"></span>English</div>
+        <div class="lang-item"><span class="lang-dot"></span>Tamil</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="full-divider"/>
+
+  <!-- STRENGTHS -->
+  <section id="strengths">
+    <p class="section-label reveal">Strengths</p>
+    <h2 class="section-title reveal">What I bring to the table</h2>
+    <div class="strengths-grid reveal">
+      <div class="strength-item">
+        <span class="strength-icon">⚡</span>
+        <div class="strength-label">Quick Learner</div>
+      </div>
+      <div class="strength-item">
+        <span class="strength-icon">💻</span>
+        <div class="strength-label">Strong Interest in Coding &amp; Development</div>
+      </div>
+      <div class="strength-item">
+        <span class="strength-icon">🧩</span>
+        <div class="strength-label">Problem‑Solving Skills</div>
+      </div>
+      <div class="strength-item">
+        <span class="strength-icon">🤝</span>
+        <div class="strength-label">Team Collaboration</div>
+      </div>
+      <div class="strength-item">
+        <span class="strength-icon">🔄</span>
+        <div class="strength-label">Adaptability</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <hr class="full-divider"/>
+  <footer>
+    <div class="footer-name">Boomika <span>R.</span></div>
+    <div class="footer-right">B.E. CSE · St. Peter's Institute · Chennai</div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
